@@ -230,7 +230,7 @@ Android mapping: `flutter_local_notifications` with exact alarms (`SCHEDULE_EXAC
 | **[P2] Night reflection** | In a night window (default 22:00–05:00), the AI writes a short reflection on the day, what mattered, and saves a correction/pending memory; delivered next time a character is on screen. | `reflectionEnabled`, night hours, last date |
 | **[P2] Horoscope** | Consent dialog; zodiac from birth date or sign; daily horoscope fetched from `freehoroscopeapi.com`; shown once per day; prompt logic and decline handling. | `horoscopeEnabled`, zodiac, birthDate, counters, declined |
 | **[P2] Special occasions** | On the user's birthday, anniversary, mom's/dad's birthdays, Mother's/Father's/Children's Day, New Year and country festivals (Diwali, Holi, Eid, Christmas, Thanksgiving, Lunar New Year, Women's/Men's Day), a character fires a celebration prompt and (with Songs) a personal song. | `occasionsEnabled`, dates, holidays toggle, last-fired map |
-| **[P2] Jokes** | 62-joke library with keyword matching; a character tells a joke every N minutes when enabled. | `jokesEnabled`, `jokesIntervalMinutes` |
+| **[P2] Jokes** | joke library (61 entries extracted; history says 62) with keyword matching; a character tells a joke every N minutes when enabled. | `jokesEnabled`, `jokesIntervalMinutes` |
 | **[P2] Startup tips & habits** | Random feature tip bubbles at startup (hotkeys, mic, reminders, drag, pin…); startup habit tracker records apps seen each day (process, display name, streak, approved, lastSeen) in `user_preferences.json`. | — |
 | **[P2] First meeting** | One-time introduction + name capture (see F01). | `firstMeetingDone` |
 | **[P2] Missed reminders/alarms** | Shown as bubbles at launch. | — |

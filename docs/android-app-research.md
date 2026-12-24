@@ -98,7 +98,7 @@ Ship this first; it is enough to feel like Taskies:
 4. **Memory:** facts CRUD, About You, per-character conversation history toggle, "What Josh/Hope knows about you" screen.
 5. **Reminders & alarms:** one-off reminders, recurring alarms with sound, list/cancel, missed items, hydration/eye-rest, DND.
 6. **Core tools:** open app, open URL, web search, set alarm/reminder, remember/forget facts, WhatsApp/phone call, open maps, play media search, clipboard read, flashlight — via function calling.
-7. **Proactive:** first meeting, daily greeting, random tips, jokes (62-joke library), hydration/eye-rest.
+7. **Proactive:** first meeting, daily greeting, random tips, jokes (61-joke library), hydration/eye-rest.
 8. **Two native mini-apps:** Tier List and Kitchen (or Whiteboard if you prefer; Tier List is the most demo-friendly).
 9. **Settings:** theme (5), size, sounds, provider/keys, voice style placeholder, About You, privacy (local-only badge).
 10. **Home-screen widget (optional stretch):** static Josh/Hope + "Open chat" button.
