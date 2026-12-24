@@ -1,0 +1,33 @@
+# --- Reference binary and reverse-engineering work products (kept local, not published) ---
+/ref/
+/analysis/
+
+# --- Freebuff project metadata ---
+/.freebuff/
+
+# --- Flutter / Dart (for the upcoming app) ---
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+ios/Pods/
+macos/Pods/
+windows/flutter/ephemeral/
+linux/flutter/ephemeral/
+*.g.dart.lock
+
+# --- OS / tooling ---
+.DS_Store
+Thumbs.db
+*.log
