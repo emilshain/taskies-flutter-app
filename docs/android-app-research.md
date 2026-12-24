@@ -14,7 +14,7 @@ The core idea that makes Taskies *Taskies* is two small characters that live on 
 | The app is two characters (Josh = calm/practical, Hope = energetic/upbeat), each with its own chat popover, provider and voice. | `SharedCapabilities.cs`, `RealtimeInstructions.cs`, `App.cs` |
 | 786 sprite frames (270×480) across `bruce`, `bruce-left`, `jazz` sets — the characters are the product. | `Assets/Sprites/` |
 | Chat popover with markdown, streaming, slash commands, provider switch, mic dictation, live call button, DND, pin. | `PopoverWindow.cs` |
-| Realtime voice agent with echo cancellation, voice styles, 39 voice tools. | `Taskies.Voice.Realtime/*` |
+| Realtime voice agent with echo cancellation, voice styles, 40 voice tools. | `Taskies.Voice.Realtime/*` |
 | Persistent facts + About You profile + optional saved history. | `PersistentMemoryService.cs`, `AboutYou.cs`, `ConversationStore.cs` |
 | Alarms, one-off reminders, hydration/eye-rest, meeting reminders, DND. | `Taskies.Core.Alarms`, `ReminderService.cs`, `HealthRemindersService.cs` |
 | Proactive life: daily greeting, morning brief, night reflection, horoscope, occasions, jokes, first meeting. | `Taskies.Core.MorningBrief`, `Taskies.Core.Reflection`, `DailyGreetingService.cs`, `JokeLibrary.cs` |

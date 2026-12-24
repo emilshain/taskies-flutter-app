@@ -66,7 +66,7 @@ python analysis/parse_tools.py
 | Single-file .NET 8 WPF bundle, entry point `Taskies.dll` | `grep`/`tail` bundle signature, `sfextract` output ("Entry point: Taskies.dll, Bundle version: 6.0"), `Taskies.runtimeconfig.json`, decompiled `Taskies.csproj` (`UseWPF=True`, `netcoreapp8.0`). |
 | Two characters = Josh (`bruce`) and Hope (`jazz`) | `App.cs` tray menu, `WalkerCharacter.cs`, `SharedCapabilities.cs` personas. |
 | 36 chat tools | `analysis/parse_tools.py` parses `AgentTools.DeclarationsJson` → 36 entries. |
-| 39 realtime tools | `grep 'new RealtimeTool('` on `RealtimeTools.cs` → 39 names. |
+| 40 realtime tools | `grep 'new RealtimeTool('` on `RealtimeTools.cs` → 40 names. |
 | 11 modules | `ModuleHost.Registered()` array: Swiggy, Dominos, Places, Events, WhatsApp, Whiteboard, TierList, PcControl, Kitchen, Deals, Songs. |
 | Voice relay URL + invite code | `AppFlavor.DefaultRelayUrl`, `WalkerCharacter.cs`, `PopoverWindow.cs`, `TaskWorker.cs`; no relay traffic was sent. |
 | Telemetry is opt-in Firestore upload | `ChatSharing.cs` (`ShareChats == "yes"`, `installId`, 5 min idle, 300-line batches, `firestore.googleapis.com`). |

@@ -29,7 +29,7 @@ Taskies is a Windows desktop app by BhAI ([taskies.tech](https://taskies.tech)).
 - AI providers: Claude, Codex, GitHub Copilot, Gemini, OpenCode, Ollama, OpenClaw (local CLI or API providers).
 - Live voice: realtime voice agent through a relay (`lilagents-voice-relay.onrender.com`) or direct OpenAI Realtime.
 - 11 modules: Swiggy, Domino's, Places, Events, WhatsApp, Whiteboard, Tier List, PC Control, Kitchen, Deals, Songs — plus an MCP client/server.
-- 36 chat tools + 39 realtime voice tools + 40+ slash commands.
+- 36 chat tools + 40 realtime voice tools + 40+ slash commands.
 
 ## Run REA again (optional)
 

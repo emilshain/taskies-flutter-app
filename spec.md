@@ -167,7 +167,7 @@ There are three layers: **chat tools** (function calling + legacy `[CMD:]`), **r
 | Companion | `consult_partner` (ask the other character for a second opinion) |
 | System | `read_clipboard`, `set_launch_at_startup`, `set_brightness`, `set_system_theme`, `quit_app` |
 
-**5.2 Realtime voice tools (39)** — `RealtimeTools.cs`: `search_web`, `suggest_tool`, `open_suggested_tool`, `open_app`, `install_app`, `play_music`, `watch`, `close_tabs`, `find_file`, `organize_folder`, `set_reminder`, `set_alarm`, `set_brightness`, `dark_mode`, `remember`, `forget`, `list_facts`, `list_reminders`, `cancel_reminder`, `list_alarms`, `cancel_alarm`, `find_duplicates`, `merge_pdfs`, `disk_usage`, `move_file`, `rename_files`, `confirm_rename`, `cancel_scan`, `open_url`, `set_default_browser`, `open_app_catalog`, `recall_tabs`, `reopen_tab`, `forget_tab`, `set_autostart`, `read_clipboard`, `check_for_updates`, `quit_app`, `open_settings`. Plus module tools are merged in at call time.
+**5.2 Realtime voice tools (40)** — `RealtimeTools.cs`: `search_web`, `suggest_tool`, `open_suggested_tool`, `open_app`, `install_app`, `play_music`, `watch`, `close_tabs`, `find_file`, `organize_folder`, `set_reminder`, `set_alarm`, `set_brightness`, `dark_mode`, `remember`, `forget`, `list_facts`, `list_reminders`, `cancel_reminder`, `list_alarms`, `cancel_alarm`, `find_duplicates`, `merge_pdfs`, `disk_usage`, `move_file`, `rename_files`, `confirm_rename`, `cancel_scan`, `open_url`, `set_default_browser`, `open_app_catalog`, `recall_tabs`, `reopen_tab`, `forget_tab`, `set_autostart`, `read_clipboard`, `check_for_updates`, `quit_app`, `open_settings`. Plus module tools are merged in at call time.
 
 **5.3 Slash commands (local, no AI)** — from `/help` and the command parser:
 
@@ -193,7 +193,7 @@ Android mapping: keep the tool concept, replace Windows actions with Android int
 - **[P1] Realtime voice agent**: full-duplex call with a character. Audio in/out with echo cancellation (`WebRtcEchoCanceller` via `webrtc-apm.dll`), level meter, call phases (idle, connecting, listening, speaking), mic mute, call debounce, "call idle" auto-end.
 - **[P1] Engines**: `RealtimeEngineConfig` defaults to **Gemini**; optional **OpenAI Realtime** (`gpt-realtime`, selectable voices per character). The default path requests a session token from the **voice relay** (`https://lilagents-voice-relay.onrender.com/session`, with an invite code) which returns a WebSocket URL, model and voice; the setting `voiceRelayUrl` overrides the relay.
 - **[P2] Realtime instructions**: character persona (Josh/Hope), current date/time, conversation-so-far memory, "remember without being asked", "only state what a tool returned", version rule, games pointer, memory instructions, plus **call styles**: `normal`, `brief`, `fuckoff`, `sexy` (layered onto the prompt; cycle button in the call UI).
-- **[P2] Voice tools**: 39 tools (see F05) + module tools; `ToolRepeatGuard` prevents loops; background results are announced in the call.
+- **[P2] Voice tools**: 40 tools (see F05) + module tools; `ToolRepeatGuard` prevents loops; background results are announced in the call.
 - **[P2] Call opening**: first call greets; `CallKickoff` says the call just started; if both are visible, Hope greets after Josh.
 - **[P2] Dictation**: Windows speech recognition with push-to-toggle mic; "Setting up voice, Windows is downloading the speech engine (~30 s on first use)".
 - **[P3] Morning brief can be spoken** (`morningBriefSpeak`).
