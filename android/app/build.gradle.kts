@@ -6,10 +6,16 @@ plugins {
 
 android {
     namespace = "com.emilshain.taskies"
-    compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // flutter_local_notifications 23.x requires compileSdk 37 (androidx.core 1.19).
+    compileSdk = 37
+    // The app has no native code. Pinning the NDK version to the one Flutter
+    // 3.50 expects lets the Flutter Gradle plugin skip its forced NDK
+    // provisioning (synthetic CMake project) and no NDK toolchain is needed.
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
+        // Required by flutter_local_notifications (java.time on older Android).
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -29,6 +35,15 @@ android {
         versionName = flutter.versionName
     }
 
+    packaging {
+        jniLibs {
+            // No NDK toolchain is used by this app (no native code). Keep the
+            // prebuilt Flutter/plugin .so files as they are instead of
+            // calling the NDK's llvm-strip.
+            keepDebugSymbols.add("**/*.so")
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
@@ -42,6 +57,10 @@ kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 flutter {

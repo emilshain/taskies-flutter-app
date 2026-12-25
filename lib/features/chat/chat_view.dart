@@ -2,11 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../../app/ui.dart';
 import '../../core/models.dart';
 import '../../core/theme.dart';
+import '../../services/native_bridge.dart';
 import '../../state/app_controller.dart';
 import 'chat_controller.dart';
 
@@ -87,9 +87,7 @@ class _ChatViewState extends State<ChatView> {
   final TextEditingController _input = TextEditingController();
   final ScrollController _scroll = ScrollController();
   final FocusNode _focus = FocusNode();
-  final stt.SpeechToText _speech = stt.SpeechToText();
 
-  bool _speechReady = false;
   bool _listening = false;
   bool _canSend = false;
 
@@ -107,6 +105,28 @@ class _ChatViewState extends State<ChatView> {
   void initState() {
     super.initState();
     _input.addListener(_onInputChanged);
+    NativeBridge.onSpeechText = (text) {
+      if (!mounted) return;
+      _input.text = text;
+      _input.selection = TextSelection.fromPosition(TextPosition(offset: _input.text.length));
+    };
+    NativeBridge.onSpeechStatus = (status) {
+      if (!mounted) return;
+      if (status == 'listening') {
+        setState(() => _listening = true);
+        return;
+      }
+      if (status == 'done' || status == 'error' || status == 'denied' || status == 'unavailable') {
+        setState(() => _listening = false);
+        if (status == 'denied') {
+          showSnack(context, 'Microphone permission is needed for voice input.');
+        } else if (status == 'unavailable') {
+          showSnack(context, 'Speech recognition is not available on this device. Type your message instead.');
+        } else if (status == 'error') {
+          showSnack(context, 'Could not hear you. Tap the mic and try again.');
+        }
+      }
+    };
   }
 
   void _onInputChanged() {
@@ -120,9 +140,9 @@ class _ChatViewState extends State<ChatView> {
     _input.dispose();
     _scroll.dispose();
     _focus.dispose();
-    try {
-      _speech.cancel();
-    } catch (_) {}
+    NativeBridge.onSpeechText = null;
+    NativeBridge.onSpeechStatus = null;
+    NativeBridge.stopSpeech();
     super.dispose();
   }
 
@@ -142,43 +162,12 @@ class _ChatViewState extends State<ChatView> {
 
   Future<void> _toggleMic() async {
     if (_listening) {
-      try {
-        await _speech.stop();
-      } catch (_) {}
+      await NativeBridge.stopSpeech();
       if (mounted) setState(() => _listening = false);
       return;
     }
-    try {
-      if (!_speechReady) {
-        _speechReady = await _speech.initialize(
-          onStatus: (status) {
-            if (!mounted) return;
-            if (status == 'done' || status == 'notListening') {
-              setState(() => _listening = false);
-            }
-          },
-          onError: (_) {
-            if (mounted) setState(() => _listening = false);
-          },
-        );
-      }
-      if (!_speechReady) {
-        if (mounted) {
-          showSnack(context, 'Speech recognition is not available on this device. Type your message instead.');
-        }
-        return;
-      }
-      setState(() => _listening = true);
-      await _speech.listen(onResult: (result) {
-        if (!mounted) return;
-        _input.text = result.recognizedWords;
-        _input.selection = TextSelection.fromPosition(TextPosition(offset: _input.text.length));
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _listening = false);
-      showSnack(context, 'Could not start the microphone.');
-    }
+    setState(() => _listening = true);
+    await NativeBridge.startSpeech();
   }
 
   Future<void> _copyLast() async {
